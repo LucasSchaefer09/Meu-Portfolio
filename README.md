@@ -3,6 +3,8 @@
 Meu portfólio em forma de sistema operacional de desktop, com janelas, dock, terminal e apps.
 Feito com **React**, **Vite** e **Motion**.
 
+**🔗 Ver online:** https://lucasschaefer09.github.io/Meu-Portfolio/
+
 > Visual inspirado em sistemas de desktop, com identidade própria: nome, logo, ícones e papéis de parede foram feitos do zero.
 
 ## Recursos
