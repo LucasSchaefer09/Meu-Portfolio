@@ -1,0 +1,75 @@
+.menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--menubar-h);
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--menubar-text);
+  background: var(--menubar-bg);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+.mb-left, .mb-right { display: flex; align-items: center; height: 100%; }
+.mb-menu { position: relative; height: 100%; display: flex; align-items: center; }
+.mb-item {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+.mb-item:hover:not(.mb-static), .mb-item.is-open { background: var(--menubar-hover); }
+.mb-app { font-weight: 700; padding: 0 9px; }
+.mb-clock { font-variant-numeric: tabular-nums; }
+
+.mb-dropdown {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 0;
+  min-width: 230px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--menu-bg);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 0 0 0.5px var(--glass-border), 0 12px 36px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  text-shadow: none;
+}
+.mb-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 2px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.mb-option:hover:not(:disabled) { background: var(--accent); color: white; }
+.mb-option:disabled { opacity: 0.4; }
+.mb-option kbd { margin-left: auto; font: inherit; opacity: 0.55; }
+.mb-check { width: 16px; text-align: center; }
+.mb-sep { height: 1px; margin: 5px 8px; background: var(--sep); }
+
+@media (max-width: 760px) {
+  .mb-left .mb-menu:not(:first-child) { display: none; }
+}

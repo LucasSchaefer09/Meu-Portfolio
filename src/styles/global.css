@@ -1,0 +1,101 @@
+/* =========================================================
+   LucasOS — variáveis globais e temas
+   Apps devem usar SOMENTE estas variáveis para cores, assim
+   funcionam no modo claro e no escuro automaticamente.
+   ========================================================= */
+:root {
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --menubar-h: 28px;
+  --radius-win: 12px;
+  --accent: #0a84ff;
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --yellow: #ffd60a;
+  --green: #30d158;
+  --teal: #64d2ff;
+  --purple: #bf5af2;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --text: #f5f5f7;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+  --win-bg: rgba(30, 30, 34, 0.84);
+  --win-solid: #1e1e22;
+  --content-bg: rgba(22, 22, 26, 0.6);
+  --titlebar: rgba(44, 44, 50, 0.6);
+  --sidebar: rgba(40, 40, 46, 0.45);
+  --sep: rgba(255, 255, 255, 0.09);
+  --hover: rgba(255, 255, 255, 0.07);
+  --active: rgba(255, 255, 255, 0.12);
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --card: rgba(255, 255, 255, 0.05);
+  --light-off: #4a4a50;
+  --menubar-bg: rgba(10, 10, 14, 0.35);
+  --menubar-text: #f5f5f7;
+  --menubar-hover: rgba(255, 255, 255, 0.18);
+  --menu-bg: rgba(38, 38, 44, 0.78);
+  --dock-bg: rgba(40, 40, 46, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --shadow-win: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 28px 80px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-win-inactive: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #a1a1a6;
+  --win-bg: rgba(246, 246, 248, 0.86);
+  --win-solid: #f6f6f8;
+  --content-bg: rgba(255, 255, 255, 0.7);
+  --titlebar: rgba(236, 236, 240, 0.7);
+  --sidebar: rgba(228, 228, 234, 0.55);
+  --sep: rgba(0, 0, 0, 0.09);
+  --hover: rgba(0, 0, 0, 0.05);
+  --active: rgba(0, 0, 0, 0.09);
+  --input-bg: rgba(0, 0, 0, 0.05);
+  --card: rgba(0, 0, 0, 0.035);
+  --light-off: #d4d4d8;
+  --menubar-bg: rgba(255, 255, 255, 0.4);
+  --menubar-text: #1d1d1f;
+  --menubar-hover: rgba(0, 0, 0, 0.1);
+  --menu-bg: rgba(244, 244, 248, 0.82);
+  --dock-bg: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(0, 0, 0, 0.12);
+  --shadow-win: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 28px 80px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-win-inactive: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text);
+  background: #000;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button, input, textarea, select { font-family: inherit; }
+::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* barras de rolagem discretas */
+* { scrollbar-width: thin; scrollbar-color: var(--active) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--active); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+
+/* foco visível para teclado */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

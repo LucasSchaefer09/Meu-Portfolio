@@ -1,0 +1,118 @@
+/* ============ Calculadora (prefixo ca-) ============ */
+.ca-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 12px;
+  color: var(--text);
+  background:
+    linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--content-bg) 70%, transparent) 100%);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* ---------- visor ---------- */
+.ca-display {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0 6px 10px;
+  overflow: hidden;
+}
+.ca-hint {
+  position: relative;
+  height: 18px;
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+  white-space: nowrap;
+  user-select: text;
+}
+.ca-hint span { display: block; white-space: nowrap; }
+.ca-value {
+  display: block;
+  align-self: flex-end;
+  max-width: 100%;
+  width: max-content;
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text);
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.ca-value.is-error { color: var(--red); }
+
+/* ---------- teclas ---------- */
+.ca-keys {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 44px;
+  gap: 8px;
+}
+
+.ca-key {
+  position: relative;
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: inset 0 0 0 0.5px var(--sep), inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
+  cursor: default;
+  transition: background 0.14s, color 0.14s, box-shadow 0.14s, filter 0.14s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ca-key:hover { background: var(--hover); }
+.ca-key:active,
+.ca-key.is-pressed { filter: brightness(1.25); }
+[data-theme='light'] .ca-key:active,
+[data-theme='light'] .ca-key.is-pressed { filter: brightness(0.9); }
+.ca-key.is-pressed { animation: ca-press 0.14s ease-out; }
+@keyframes ca-press {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.ca-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.ca-key.is-num { background: var(--input-bg); font-size: 20px; }
+.ca-key.is-num:hover { background: var(--active); }
+.ca-key.is-wide { grid-column: span 2; text-align: left; padding-left: 21px; }
+
+.ca-key.is-fn { color: var(--text-2); background: var(--card); font-size: 16px; font-weight: 600; }
+.ca-key.is-fn:hover { color: var(--text); background: var(--hover); }
+
+.ca-key.is-op {
+  font-size: 22px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, var(--win-solid));
+}
+.ca-key.is-op:hover { background: color-mix(in srgb, var(--accent) 30%, var(--win-solid)); }
+/* operação pendente: tecla "acesa" */
+.ca-key.is-op.is-pending {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent), 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.ca-key.is-eq {
+  font-size: 22px;
+  color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.ca-key.is-eq:hover { filter: brightness(1.08); }
